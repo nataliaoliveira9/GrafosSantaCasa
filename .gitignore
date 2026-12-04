@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local data/cache
+dados_sih_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*:Zone.Identifier

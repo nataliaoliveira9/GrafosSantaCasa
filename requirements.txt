@@ -1,0 +1,6 @@
+streamlit
+pandas
+networkx
+pyarrow
+pysus
+plotly
