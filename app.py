@@ -9,6 +9,24 @@ import streamlit as st
 from analysis import DataAvailabilityError, analyze_cohort, load_cid_dictionary, load_cohort
 
 
+# Rose tones tuned for contrast in both Streamlit themes.
+ROSE_SCALE = [
+    "#FFD1EF",
+    "#FF8DE6",
+    "#E967C9",
+    "#D646B2",
+    "#963477"
+]
+ROSE_CATEGORICAL = [
+    "#D646B2",
+    "#E967C9",
+    "#FF8DE6",
+    "#A66AB5",
+    "#E09A68",
+    "#91A66F"
+]
+
+
 st.set_page_config(
     page_title="Rede de diagnósticos · SIH/SUS",
     page_icon="🫀",
@@ -41,7 +59,7 @@ def centrality_chart(frame: pd.DataFrame, metric: str, title: str) -> go.Figure:
         y="Diagnóstico",
         orientation="h",
         color=metric,
-        color_continuous_scale="Teal",
+        color_continuous_scale=ROSE_SCALE,
         hover_data={"Código": True, "Descrição": True, metric: ":,.4f"},
         title=title,
     )
@@ -225,12 +243,12 @@ with summary_tab:
     d1, d2 = st.columns(2)
     with d1:
         st.plotly_chart(
-            px.bar(data["degree_distribution"], x="Grau", y="Diagnósticos", title="Distribuição do grau"),
+            px.bar(data["degree_distribution"], x="Grau", y="Diagnósticos", title="Distribuição do grau", color_discrete_sequence=ROSE_CATEGORICAL),
             width="stretch",
         )
     with d2:
         st.plotly_chart(
-            px.bar(data["edge_weight_distribution"], x="Coocorrências", y="Pares", title="Distribuição dos pesos das arestas"),
+            px.bar(data["edge_weight_distribution"], x="Coocorrências", y="Pares", title="Distribuição dos pesos das arestas", color_discrete_sequence=ROSE_CATEGORICAL),
             width="stretch",
         )
 
@@ -320,7 +338,7 @@ with pairs_tab:
         )
         class_oe = data["class_oe"]
         st.plotly_chart(
-            px.bar(class_oe, x="O/E relativo ao global", y="Par de classes", orientation="h", title="O/E por combinação de classes", color="O/E relativo ao global", color_continuous_scale="Teal"),
+            px.bar(class_oe, x="O/E relativo ao global", y="Par de classes", orientation="h", title="O/E por combinação de classes", color="O/E relativo ao global", color_continuous_scale=ROSE_SCALE),
             width="stretch",
         )
         st.dataframe(class_oe, hide_index=True, width="stretch")
@@ -380,11 +398,11 @@ with community_tab:
     ]
     st.dataframe(composition, hide_index=True, width="stretch")
     st.plotly_chart(
-        px.bar(composition, x="Quantidade", y="Família clínica", orientation="h", title=f"Comunidade {selected_community}: famílias clínicas"),
+        px.bar(composition, x="Quantidade", y="Família clínica", orientation="h", title=f"Comunidade {selected_community}: famílias clínicas", color="Família clínica", color_discrete_sequence=ROSE_CATEGORICAL),
         width="stretch",
     )
     st.plotly_chart(
-        px.histogram(data["community_size_distribution"], x="Nós", nbins=25, title="Distribuição dos tamanhos das comunidades"),
+        px.histogram(data["community_size_distribution"], x="Nós", nbins=25, title="Distribuição dos tamanhos das comunidades", color_discrete_sequence=ROSE_CATEGORICAL),
         width="stretch",
     )
 

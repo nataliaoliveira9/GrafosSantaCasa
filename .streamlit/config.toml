@@ -1,0 +1,26 @@
+[theme]
+base = "light"
+primaryColor = "#d646b2"
+backgroundColor = "#FFF9FB"
+secondaryBackgroundColor = "#F7EAF0"
+textColor = "#35232C"
+font = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+headingFont = "Lora:https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap"
+
+[theme.light]
+base = "light"
+primaryColor = "#d646b2"
+backgroundColor = "#FFF9FB"
+secondaryBackgroundColor = "#F7EAF0"
+textColor = "#35232C"
+font = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+headingFont = "Lora:https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap"
+
+[theme.dark]
+base = "dark"
+primaryColor = "#ff8de6"
+backgroundColor = "#191319"
+secondaryBackgroundColor = "#2A2028"
+textColor = "#F8EDF2"
+font = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+headingFont = "Lora:https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap"
